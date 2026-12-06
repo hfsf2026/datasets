@@ -1,0 +1,59 @@
+# Shared conda environment for the HFSF2026 starter notebooks.
+#
+# On S3DF a ready-made copy lives at /sdf/data/atlas/g/HFSWorkshop/envs/hfsf2026
+# (just `source /sdf/data/atlas/g/HFSWorkshop/setup.sh`).
+# To build your own copy elsewhere:
+#   conda env create -p <some/prefix> -f environment.yml
+#
+# After creating the env, copy env/sitecustomize.py into its site-packages (see env/README.md).
+#
+# numpy/matplotlib are pinned to the ranges required by puma-hep so that pip
+# does not replace the conda-installed builds that ROOT and friends link against.
+name: hfsf2026
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # core scientific stack
+  - numpy>=2.2.6,<2.4
+  - scipy
+  - pandas
+  - matplotlib>=3.10.6,<3.11
+  - numba
+  - iminuit
+  # HEP I/O + histogramming + plotting
+  - root
+  - uproot
+  - awkward
+  - vector
+  - hist
+  - boost-histogram
+  - mplhep
+  - particle
+  - h5py
+  - hdf5plugin
+  - pytables
+  # ML (torch comes from pip below)
+  - scikit-learn
+  - xgboost
+  # notebooks
+  - jupyterlab
+  - ipykernel
+  - ipywidgets
+  - nbconvert
+  - nbclient
+  - nbstripout
+  # misc / puma-hep dependencies
+  - tqdm
+  - pyyaml
+  - palettable
+  - pydot
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0+cu128
+      - torch_geometric
+      - fastjet
+      - atlas-ftag-tools==0.3.8
+      - puma-hep==0.5.8
